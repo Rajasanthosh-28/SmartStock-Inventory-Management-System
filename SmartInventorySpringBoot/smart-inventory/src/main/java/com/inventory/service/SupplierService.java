@@ -16,24 +16,20 @@ public class SupplierService {
         this.supplierRepository = supplierRepository;
     }
 
-    // Add Supplier
     public Supplier addSupplier(Supplier supplier) {
         return supplierRepository.save(supplier);
     }
 
-    // Get All Suppliers
     public List<Supplier> getAllSuppliers() {
         return supplierRepository.findAll();
     }
 
-    // Get Supplier By ID
     public Supplier getSupplierById(Integer id) {
         return supplierRepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Supplier not found with ID: " + id));
     }
 
-    // Update Supplier
     public Supplier updateSupplier(Integer id, Supplier updatedSupplier) {
 
         Supplier existingSupplier = getSupplierById(id);
@@ -46,7 +42,6 @@ public class SupplierService {
         return supplierRepository.save(existingSupplier);
     }
 
-    // Delete Supplier
     public void deleteSupplier(Integer id) {
         Supplier supplier = getSupplierById(id);
         supplierRepository.delete(supplier);

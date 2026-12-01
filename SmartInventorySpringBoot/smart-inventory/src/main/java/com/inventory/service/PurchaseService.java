@@ -30,7 +30,6 @@ public class PurchaseService {
         this.dashboardUpdateService = dashboardUpdateService;
     }
 
-    // Check low-stock status
     private boolean isLowStock(Product product) {
 
         int minimumStock = product.getMinimumStock() != null
@@ -40,7 +39,6 @@ public class PurchaseService {
         return product.getQuantity() <= minimumStock;
     }
 
-    // Generate low-stock notification
     private void generateLowStockNotification(Product product) {
 
         int minimumStock = product.getMinimumStock() != null
@@ -64,7 +62,6 @@ public class PurchaseService {
         );
     }
 
-    // Check and generate notification after stock reduction
     private void checkLowStockTransition(
             Product product,
             boolean wasLowStock) {
@@ -74,7 +71,6 @@ public class PurchaseService {
         }
     }
 
-    // 1. Add Purchase
     @Transactional
     public Purchase addPurchase(Purchase purchase) {
 
@@ -92,7 +88,6 @@ public class PurchaseService {
                     "Purchase quantity must be greater than zero!");
         }
 
-        // Increase product stock
         int updatedQuantity = product.getQuantity()
                 + purchase.getQuantityPurchased();
 
@@ -100,7 +95,6 @@ public class PurchaseService {
 
         productRepository.save(product);
 
-        // Save purchase record
         purchase.setProductName(product.getProductName());
 
         Purchase savedPurchase = purchaseRepository.save(purchase);
@@ -111,13 +105,11 @@ public class PurchaseService {
         return savedPurchase;
     }
 
-    // 2. Get All Purchases
     public List<Purchase> getAllPurchases() {
 
         return purchaseRepository.findAll();
     }
 
-    // 3. Get Purchase By ID
     public Purchase getPurchaseById(Integer id) {
 
         return purchaseRepository.findById(id)
@@ -126,7 +118,6 @@ public class PurchaseService {
                                 "Purchase not found with ID: " + id));
     }
 
-    // 4. Update Purchase
     @Transactional
     public Purchase updatePurchase(
             Integer id,
@@ -141,13 +132,11 @@ public class PurchaseService {
 
         Purchase existingPurchase = getPurchaseById(id);
 
-        // Find old product
         Product oldProduct = productRepository.findById(
                 existingPurchase.getProductId())
                 .orElseThrow(() ->
                         new RuntimeException("Old product not found!"));
 
-        // Find new product
         Product newProduct = productRepository.findById(
                 updatedPurchase.getProductId())
                 .orElseThrow(() ->
@@ -156,7 +145,6 @@ public class PurchaseService {
         boolean sameProduct = oldProduct.getProductId()
                 .equals(newProduct.getProductId());
 
-        // Capture original low-stock status
         boolean oldProductWasLow = isLowStock(oldProduct);
 
         if (sameProduct) {
@@ -178,7 +166,6 @@ public class PurchaseService {
 
         } else {
 
-            // Remove previous purchase quantity from old product
             int oldStock = oldProduct.getQuantity()
                     - existingPurchase.getQuantityPurchased();
 
@@ -193,7 +180,6 @@ public class PurchaseService {
 
             checkLowStockTransition(oldProduct, oldProductWasLow);
 
-            // Add purchased quantity to new product
             newProduct.setQuantity(
                     newProduct.getQuantity()
                             + updatedPurchase.getQuantityPurchased());
@@ -201,7 +187,6 @@ public class PurchaseService {
             productRepository.save(newProduct);
         }
 
-        // Update purchase details
         existingPurchase.setProductId(newProduct.getProductId());
         existingPurchase.setProductName(newProduct.getProductName());
 
@@ -223,7 +208,6 @@ public class PurchaseService {
         return savedPurchase;
     }
 
-    // 5. Delete Purchase
     @Transactional
     public void deletePurchase(Integer id) {
 
@@ -234,10 +218,8 @@ public class PurchaseService {
                 .orElseThrow(() ->
                         new RuntimeException("Product not found!"));
 
-        // Capture original stock status
         boolean wasLowStock = isLowStock(product);
 
-        // Calculate remaining stock
         int updatedStock = product.getQuantity()
                 - purchase.getQuantityPurchased();
 
@@ -246,15 +228,12 @@ public class PurchaseService {
                     "Cannot delete purchase: insufficient stock!");
         }
 
-        // Update product stock
         product.setQuantity(updatedStock);
 
         productRepository.save(product);
 
-        // Generate notification if stock crosses minimum
         checkLowStockTransition(product, wasLowStock);
 
-        // Delete purchase record
         purchaseRepository.delete(purchase);
 
         dashboardUpdateService.publishUpdateAfterCommit(

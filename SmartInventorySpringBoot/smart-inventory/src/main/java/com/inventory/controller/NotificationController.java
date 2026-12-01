@@ -19,7 +19,6 @@ public class NotificationController {
         this.notificationService = notificationService;
     }
 
-    // Get all notifications
     @GetMapping
     public ResponseEntity<List<NotificationDTO>> getAllNotifications() {
 
@@ -28,7 +27,6 @@ public class NotificationController {
         );
     }
 
-    // Get unread notifications
     @GetMapping("/unread")
     public ResponseEntity<List<NotificationDTO>> getUnreadNotifications() {
 
@@ -37,7 +35,6 @@ public class NotificationController {
         );
     }
 
-    // Get unread notification count
     @GetMapping("/unread-count")
     public ResponseEntity<Map<String, Long>> getUnreadCount() {
 
@@ -49,7 +46,6 @@ public class NotificationController {
         );
     }
 
-    // Mark one notification as read
     @PatchMapping("/{id}/read")
     public ResponseEntity<Map<String, String>> markAsRead(
             @PathVariable Long id) {
@@ -61,7 +57,6 @@ public class NotificationController {
         );
     }
 
-    // Mark all notifications as read
     @PatchMapping("/read-all")
     public ResponseEntity<Map<String, String>> markAllAsRead() {
 

@@ -36,12 +36,10 @@ public class ReportService {
         this.purchaseRepository = purchaseRepository;
     }
 
-    // Total Products
     public long getTotalProducts() {
         return productRepository.count();
     }
 
-    // Total Available Stock
     public long getTotalStock() {
         return productRepository.findAll()
                 .stream()
@@ -49,7 +47,6 @@ public class ReportService {
                 .sum();
     }
 
-    // Total Sales Amount
     public BigDecimal getTotalSales() {
         return salesRepository.findAll()
                 .stream()
@@ -57,7 +54,6 @@ public class ReportService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    // Total Purchase Amount
     public BigDecimal getTotalPurchases() {
         return purchaseRepository.findAll()
                 .stream()
@@ -65,7 +61,6 @@ public class ReportService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    // Get Low Stock Products
     public List<Product> getLowStockProducts() {
         return productRepository.findAll()
                 .stream()
@@ -75,12 +70,10 @@ public class ReportService {
                 .toList();
     }
 
-    // Total Number of Low Stock Products
     public long getLowStockCount() {
         return getLowStockProducts().size();
     }
 
-    // Monthly Sales Total
     public BigDecimal getMonthlySalesTotal(int year, int month) {
         return salesRepository.findAll()
                 .stream()
@@ -91,7 +84,6 @@ public class ReportService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    // Monthly Purchase Total
     public BigDecimal getMonthlyPurchasesTotal(int year, int month) {
         return purchaseRepository.findAll()
                 .stream()
@@ -102,7 +94,6 @@ public class ReportService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    // Combined Dashboard Summary
     public DashboardSummary getDashboardSummary() {
         return new DashboardSummary(
                 getTotalProducts(),
@@ -112,9 +103,6 @@ public class ReportService {
         );
     }
 
-    // ==========================================
-    // SALES AND PURCHASES GRAPH
-    // ==========================================
 
     public List<SalesPurchaseChartDTO> getSalesPurchaseChart(
             String period,
@@ -126,7 +114,6 @@ public class ReportService {
 
         Map<String, BigDecimal[]> chartData = new LinkedHashMap<>();
 
-        // DATE TO DATE
         if ("DATE".equalsIgnoreCase(period)) {
 
             if (startDate == null || endDate == null) {
@@ -151,7 +138,6 @@ public class ReportService {
                 });
             }
 
-            // Actual Sales
             for (Sale sale : salesRepository.findAll()) {
 
                 LocalDate date = sale.getSaleDate();
@@ -167,7 +153,6 @@ public class ReportService {
                 }
             }
 
-            // Actual Purchases
             for (Purchase purchase : purchaseRepository.findAll()) {
 
                 LocalDate date = purchase.getPurchaseDate();
@@ -184,7 +169,6 @@ public class ReportService {
             }
         }
 
-        // MONTH TO MONTH
         else if ("MONTH".equalsIgnoreCase(period)) {
 
             if (year == null) {
@@ -203,7 +187,6 @@ public class ReportService {
                 });
             }
 
-            // Actual Sales
             for (Sale sale : salesRepository.findAll()) {
 
                 LocalDate date = sale.getSaleDate();
@@ -221,7 +204,6 @@ public class ReportService {
                 }
             }
 
-            // Actual Purchases
             for (Purchase purchase : purchaseRepository.findAll()) {
 
                 LocalDate date = purchase.getPurchaseDate();
@@ -240,7 +222,6 @@ public class ReportService {
             }
         }
 
-        // YEAR TO YEAR
         else if ("YEAR".equalsIgnoreCase(period)) {
 
             if (startYear == null || endYear == null) {
@@ -270,7 +251,6 @@ public class ReportService {
                 });
             }
 
-            // Actual Sales
             for (Sale sale : salesRepository.findAll()) {
 
                 int saleYear = sale.getSaleDate().getYear();
@@ -285,7 +265,6 @@ public class ReportService {
                 }
             }
 
-            // Actual Purchases
             for (Purchase purchase : purchaseRepository.findAll()) {
 
                 int purchaseYear = purchase.getPurchaseDate().getYear();
@@ -307,7 +286,6 @@ public class ReportService {
                     "Invalid period. Use DATE, MONTH or YEAR.");
         }
 
-        // Convert calculated data into DTO response
         List<SalesPurchaseChartDTO> result = new ArrayList<>();
 
         chartData.forEach((label, values) -> {

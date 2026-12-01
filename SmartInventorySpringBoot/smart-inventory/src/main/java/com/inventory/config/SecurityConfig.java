@@ -43,16 +43,12 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Allow CORS preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                // Public authentication endpoints
                 .requestMatchers("/api/auth/**").permitAll()
 
-                // Public translation endpoints
                 .requestMatchers("/api/translations/**").permitAll()
 
-                // Admin-protected API endpoints
                 .requestMatchers("/api/**").hasRole("ADMIN")
 
                 .anyRequest().permitAll()

@@ -13,7 +13,6 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final NotificationService notificationService;
 
-    // Constructor Injection
     public ProductService(
             ProductRepository productRepository,
             NotificationService notificationService) {
@@ -22,7 +21,6 @@ public class ProductService {
         this.notificationService = notificationService;
     }
 
-    // Check whether product stock is low
     private boolean isLowStock(Product product) {
 
         int minimumStock = product.getMinimumStock() != null
@@ -32,7 +30,6 @@ public class ProductService {
         return product.getQuantity() <= minimumStock;
     }
 
-    // Generate Low Stock Notification
     private void generateLowStockNotification(Product product) {
 
         String title = "Low Stock Alert";
@@ -52,7 +49,6 @@ public class ProductService {
         );
     }
 
-    // Add Product
     public Product addProduct(Product product) {
 
         Product savedProduct = productRepository.save(product);
@@ -64,13 +60,11 @@ public class ProductService {
         return savedProduct;
     }
 
-    // View All Products
     public List<Product> getAllProducts() {
 
         return productRepository.findAll();
     }
 
-    // Search Product by ID
     public Product getProductById(Integer id) {
 
         return productRepository.findById(id)
@@ -80,17 +74,14 @@ public class ProductService {
                         ));
     }
 
-    // Update Product
     public Product updateProduct(
             Integer id,
             Product updatedProduct) {
 
         Product existingProduct = getProductById(id);
 
-        // Check previous stock status
         boolean wasLowStock = isLowStock(existingProduct);
 
-        // Update product details
         existingProduct.setProductName(updatedProduct.getProductName());
         existingProduct.setCategory(updatedProduct.getCategory());
         existingProduct.setPrice(updatedProduct.getPrice());
@@ -98,10 +89,8 @@ public class ProductService {
         existingProduct.setMinimumStock(updatedProduct.getMinimumStock());
         existingProduct.setExpiryDate(updatedProduct.getExpiryDate());
 
-        // Save updated product
         Product savedProduct = productRepository.save(existingProduct);
 
-        // Check new stock status
         boolean isNowLowStock = isLowStock(savedProduct);
 
         // Notify only when stock changes from normal to low
@@ -112,7 +101,6 @@ public class ProductService {
         return savedProduct;
     }
 
-    // Delete Product
     public void deleteProduct(Integer id) {
 
         Product product = getProductById(id);

@@ -20,7 +20,6 @@ public class JwtService {
     @Value("${app.jwt.expiration}")
     private long expiration;
 
-    // Generate JWT Signing Key
     private SecretKey getSigningKey() {
 
         byte[] keyBytes = Decoders.BASE64.decode(secret);
@@ -28,7 +27,6 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    // Generate JWT Token
     public String generateToken(String email, String role) {
 
         Date currentDate = new Date();
@@ -46,19 +44,16 @@ public class JwtService {
                 .compact();
     }
 
-    // Extract Email from Token
     public String extractEmail(String token) {
 
         return extractAllClaims(token).getSubject();
     }
 
-    // Extract Role from Token
     public String extractRole(String token) {
 
         return extractAllClaims(token).get("role", String.class);
     }
 
-    // Validate Token
     public boolean validateToken(String token, String email) {
 
         try {
@@ -74,7 +69,6 @@ public class JwtService {
         }
     }
 
-    // Extract JWT Claims
     private Claims extractAllClaims(String token) {
 
         return Jwts.parser()

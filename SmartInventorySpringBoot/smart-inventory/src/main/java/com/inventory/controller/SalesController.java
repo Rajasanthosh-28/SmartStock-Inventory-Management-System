@@ -20,25 +20,21 @@ public class SalesController {
         this.salesService = salesService;
     }
 
-    // 1. Add Sale
     @PostMapping
     public Sale addSale(@Valid @RequestBody Sale sale) {
         return salesService.addSale(sale);
     }
 
-    // 2. Get All Sales
     @GetMapping
     public List<Sale> getAllSales() {
         return salesService.getAllSales();
     }
 
-    // 3. Get Sale By ID
     @GetMapping("/{id}")
     public Sale getSaleById(@PathVariable Integer id) {
         return salesService.getSaleById(id);
     }
 
-    // 4. Update Sale
     @PutMapping("/{id}")
     public Sale updateSale(
         @PathVariable Integer id,
@@ -46,7 +42,6 @@ public class SalesController {
 
        return salesService.updateSale(id, sale);
     }
-    // 5. Delete Sale
     @DeleteMapping("/{id}")
     public String deleteSale(@PathVariable Integer id) {
         salesService.deleteSale(id);

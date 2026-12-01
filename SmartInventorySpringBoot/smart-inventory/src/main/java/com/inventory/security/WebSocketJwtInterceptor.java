@@ -47,7 +47,6 @@ public class WebSocketJwtInterceptor implements ChannelInterceptor {
             return message;
         }
 
-        // 1. Authenticate WebSocket connection
         if (StompCommand.CONNECT.equals(accessor.getCommand())) {
 
             String authorization =
@@ -101,7 +100,6 @@ public class WebSocketJwtInterceptor implements ChannelInterceptor {
             accessor.setUser(authentication);
         }
 
-        // 2. Authorize subscriptions
         if (StompCommand.SUBSCRIBE.equals(accessor.getCommand())) {
 
             if (!(accessor.getUser() instanceof Authentication authentication)
@@ -128,7 +126,6 @@ public class WebSocketJwtInterceptor implements ChannelInterceptor {
             }
         }
 
-        // 3. Prevent client-side message sending
         if (StompCommand.SEND.equals(accessor.getCommand())) {
 
             throw new MessageDeliveryException(

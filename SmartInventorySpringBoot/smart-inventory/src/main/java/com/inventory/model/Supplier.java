@@ -32,11 +32,9 @@ public class Supplier {
     @Column(name = "address", length = 255)
     private String address;
 
-    // Default constructor
     public Supplier() {
     }
 
-    // Getters and Setters
 
     public Integer getSupplierId() {
         return supplierId;

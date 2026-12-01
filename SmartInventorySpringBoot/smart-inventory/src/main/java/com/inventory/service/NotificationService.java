@@ -24,7 +24,6 @@ public class NotificationService {
         this.messagingTemplate = messagingTemplate;
     }
 
-    // Convert database entity into DTO
     private NotificationDTO convertToDTO(Notification notification) {
 
         return new NotificationDTO(
@@ -38,7 +37,6 @@ public class NotificationService {
         );
     }
 
-    // Get all notifications
     public List<NotificationDTO> getAllNotifications() {
 
         return notificationRepository
@@ -48,7 +46,6 @@ public class NotificationService {
                 .toList();
     }
 
-    // Get unread notifications
     public List<NotificationDTO> getUnreadNotifications() {
 
         return notificationRepository
@@ -58,13 +55,11 @@ public class NotificationService {
                 .toList();
     }
 
-    // Get unread notification count
     public long getUnreadCount() {
 
         return notificationRepository.countByIsReadFalse();
     }
 
-    // Create and broadcast a notification
     @Transactional
     public NotificationDTO createNotification(
             String title,
@@ -85,19 +80,16 @@ public class NotificationService {
 
         NotificationDTO dto = convertToDTO(savedNotification);
 
-        // Send notification to connected frontend clients
         messagingTemplate.convertAndSend(
                 "/topic/notifications",
                 dto
         );
 
-        // Update unread count instantly
         broadcastUnreadCount();
 
         return dto;
     }
 
-    // Mark one notification as read
     @Transactional
     public void markAsRead(Long id) {
 
@@ -116,7 +108,6 @@ public class NotificationService {
         }
     }
 
-    // Mark all notifications as read
     @Transactional
     public void markAllAsRead() {
 
@@ -132,7 +123,6 @@ public class NotificationService {
         broadcastUnreadCount();
     }
 
-    // Broadcast updated unread count
     private void broadcastUnreadCount() {
 
         long unreadCount = getUnreadCount();

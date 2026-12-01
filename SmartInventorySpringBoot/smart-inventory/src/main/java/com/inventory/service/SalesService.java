@@ -30,7 +30,6 @@ public class SalesService {
     this.dashboardUpdateService = dashboardUpdateService;
 }
 
-    // Check low stock
     private boolean isLowStock(Product product) {
 
         int minimumStock = product.getMinimumStock() != null
@@ -40,7 +39,6 @@ public class SalesService {
         return product.getQuantity() <= minimumStock;
     }
 
-    // Generate low-stock notification
     private void generateLowStockNotification(Product product) {
 
         String title = "Low Stock Alert";
@@ -62,7 +60,6 @@ public class SalesService {
         );
     }
 
-    // 1. Add Sale
     @Transactional
     public Sale addSale(Sale sale) {
 
@@ -80,17 +77,14 @@ public class SalesService {
             throw new RuntimeException("Insufficient stock!");
         }
 
-        // Check previous stock status
         boolean wasLowStock = isLowStock(product);
 
-        // Deduct stock
         product.setQuantity(
                 product.getQuantity() - sale.getQuantitySold()
         );
 
         productRepository.save(product);
 
-        // Check new stock status
         if (!wasLowStock && isLowStock(product)) {
             generateLowStockNotification(product);
         }
@@ -104,13 +98,11 @@ dashboardUpdateService.publishUpdateAfterCommit("SALE_ADDED");
 return savedSale;
     }
 
-    // 2. Get All Sales
     public List<Sale> getAllSales() {
 
         return salesRepository.findAll();
     }
 
-    // 3. Get Sale By ID
     public Sale getSaleById(Integer id) {
 
         return salesRepository.findById(id)
@@ -120,7 +112,6 @@ return savedSale;
                         ));
     }
 
-    // 4. Update Sale
     @Transactional
     public Sale updateSale(Integer id, Sale updatedSale) {
 
@@ -132,19 +123,16 @@ return savedSale;
             throw new RuntimeException("Invalid sale quantity!");
         }
 
-        // Find previous product
         Product oldProduct = productRepository.findById(
                 existingSale.getProductId())
                 .orElseThrow(() ->
                         new RuntimeException("Previous product not found!"));
 
-        // Find updated product
         Product newProduct = productRepository.findById(
                 updatedSale.getProductId())
                 .orElseThrow(() ->
                         new RuntimeException("Updated product not found!"));
 
-        // Capture stock status before changes
         boolean oldProductWasLow = isLowStock(oldProduct);
 
         boolean newProductWasLow = oldProduct.getProductId()
@@ -152,29 +140,24 @@ return savedSale;
                 ? oldProductWasLow
                 : isLowStock(newProduct);
 
-        // Restore previous sale quantity
         oldProduct.setQuantity(
                 oldProduct.getQuantity() + existingSale.getQuantitySold()
         );
 
-        // Check available stock
         if (newProduct.getQuantity() < updatedSale.getQuantitySold()) {
             throw new RuntimeException("Insufficient stock!");
         }
 
-        // Deduct updated sale quantity
         newProduct.setQuantity(
                 newProduct.getQuantity() - updatedSale.getQuantitySold()
         );
 
-        // Save updated stock
         productRepository.save(oldProduct);
 
         if (!oldProduct.getProductId().equals(newProduct.getProductId())) {
             productRepository.save(newProduct);
         }
 
-        // Generate notification if a product crosses low-stock threshold
         if (!oldProductWasLow && isLowStock(oldProduct)) {
             generateLowStockNotification(oldProduct);
         }
@@ -186,7 +169,6 @@ return savedSale;
             generateLowStockNotification(newProduct);
         }
 
-        // Update sale details
         existingSale.setProductId(newProduct.getProductId());
         existingSale.setProductName(newProduct.getProductName());
         existingSale.setQuantitySold(updatedSale.getQuantitySold());
@@ -200,7 +182,6 @@ dashboardUpdateService.publishUpdateAfterCommit("SALE_UPDATED");
 return savedSale;
     }
 
-    // 5. Delete Sale
     @Transactional
     public void deleteSale(Integer id) {
 
@@ -211,7 +192,6 @@ return savedSale;
                 .orElseThrow(() ->
                         new RuntimeException("Product not found!"));
 
-        // Restore stock
         product.setQuantity(
                 product.getQuantity() + sale.getQuantitySold()
         );

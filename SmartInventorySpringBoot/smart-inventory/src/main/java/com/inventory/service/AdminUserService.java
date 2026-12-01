@@ -23,7 +23,6 @@ public class AdminUserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Create Admin or Staff Account
     @Transactional
     public AdminUser createUser(
             String fullName,
@@ -53,7 +52,6 @@ public class AdminUserService {
         user.setFullName(fullName.trim());
         user.setEmail(normalizedEmail);
 
-        // Encrypt password before saving
         user.setPassword(passwordEncoder.encode(password));
 
         user.setRole(normalizedRole);
@@ -61,7 +59,6 @@ public class AdminUserService {
         return adminUserRepository.save(user);
     }
 
-    // Find User by Email
     public AdminUser findByEmail(String email) {
 
         return adminUserRepository
@@ -69,13 +66,11 @@ public class AdminUserService {
                 .orElse(null);
     }
 
-    // Get All Users
     public java.util.List<AdminUser> getAllUsers() {
 
         return adminUserRepository.findAll();
     }
 
-    // Delete User
     @Transactional
     public void deleteUser(Long id) {
 

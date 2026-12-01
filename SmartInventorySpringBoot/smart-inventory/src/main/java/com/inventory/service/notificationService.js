@@ -1,44 +1,33 @@
 import { Client } from "@stomp/stompjs";
 import api from "./api";
 
-// ======================================
-// REST API FUNCTIONS
-// ======================================
 
-// Get all notifications
 export const getNotifications = async () => {
   const response = await api.get("/notifications");
   return response.data;
 };
 
-// Get unread notifications
 export const getUnreadNotifications = async () => {
   const response = await api.get("/notifications/unread");
   return response.data;
 };
 
-// Get unread notification count
 export const getUnreadCount = async () => {
   const response = await api.get("/notifications/unread-count");
   return response.data;
 };
 
-// Mark one notification as read
 export const markNotificationRead = async (id) => {
   const response = await api.patch(`/notifications/${id}/read`);
   return response.data;
 };
 
-// Mark all notifications as read
 export const markAllNotificationsRead = async () => {
   const response = await api.patch("/notifications/read-all");
   return response.data;
 };
 
 
-// ======================================
-// REAL-TIME WEBSOCKET CONNECTION
-// ======================================
 
 export const connectNotificationSocket = ({
   onNotification,
@@ -56,7 +45,7 @@ export const connectNotificationSocket = ({
   }
 
   const client = new Client({
-    brokerURL: "ws://localhost:8080/ws-notifications",
+brokerURL: "wss://smartstock-backend-r5xq.onrender.com/ws-notifications",
 
     connectHeaders: {
       Authorization: `Bearer ${token}`
@@ -70,7 +59,6 @@ export const connectNotificationSocket = ({
     onConnect: () => {
       console.log("Notification WebSocket connected.");
 
-      // Listen for new notifications
       client.subscribe("/topic/notifications", (message) => {
         try {
           const notification = JSON.parse(message.body);
@@ -80,7 +68,6 @@ export const connectNotificationSocket = ({
         }
       });
 
-      // Listen for unread count updates
       client.subscribe(
         "/topic/notifications/unread-count",
         (message) => {
@@ -113,9 +100,6 @@ export const connectNotificationSocket = ({
 };
 
 
-// ======================================
-// DISCONNECT WEBSOCKET
-// ======================================
 
 export const disconnectNotificationSocket = async (client) => {
   if (client && client.active) {

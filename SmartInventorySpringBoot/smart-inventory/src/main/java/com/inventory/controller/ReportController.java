@@ -21,43 +21,36 @@ public class ReportController {
         this.reportService = reportService;
     }
 
-    // Combined Dashboard Summary
     @GetMapping("/dashboard")
     public DashboardSummary getDashboardSummary() {
         return reportService.getDashboardSummary();
     }
 
-    // Total Products
     @GetMapping("/total-products")
     public long getTotalProducts() {
         return reportService.getTotalProducts();
     }
 
-    // Total Available Stock
     @GetMapping("/total-stock")
     public long getTotalStock() {
         return reportService.getTotalStock();
     }
 
-    // Total Sales Amount
     @GetMapping("/total-sales")
     public BigDecimal getTotalSales() {
         return reportService.getTotalSales();
     }
 
-    // Total Purchase Amount
     @GetMapping("/total-purchases")
     public BigDecimal getTotalPurchases() {
         return reportService.getTotalPurchases();
     }
 
-    // Low Stock Products
     @GetMapping("/low-stock")
     public List<Product> getLowStockProducts() {
         return reportService.getLowStockProducts();
     }
 
-    // Monthly Sales
     @GetMapping("/monthly-sales")
     public BigDecimal getMonthlySales(
             @RequestParam int year,
@@ -66,7 +59,6 @@ public class ReportController {
         return reportService.getMonthlySalesTotal(year, month);
     }
 
-    // Monthly Purchases
     @GetMapping("/monthly-purchases")
     public BigDecimal getMonthlyPurchases(
             @RequestParam int year,
@@ -75,13 +67,11 @@ public class ReportController {
         return reportService.getMonthlyPurchasesTotal(year, month);
     }
 
-    // Low Stock Product Count
     @GetMapping("/low-stock-count")
     public long getLowStockCount() {
 
        return reportService.getLowStockCount();
      }
-     // Sales and Purchases Graph with Date, Month and Year Filters
 @GetMapping("/sales-purchases-chart")
 public List<SalesPurchaseChartDTO> getSalesPurchaseChart(
 

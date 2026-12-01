@@ -19,7 +19,6 @@ public class PurchaseController {
         this.purchaseService = purchaseService;
     }
 
-    // 1. Add Purchase
     @PostMapping
     public Purchase addPurchase(
             @Valid @RequestBody Purchase purchase) {
@@ -27,14 +26,12 @@ public class PurchaseController {
         return purchaseService.addPurchase(purchase);
     }
 
-    // 2. Get All Purchases
     @GetMapping
     public List<Purchase> getAllPurchases() {
 
         return purchaseService.getAllPurchases();
     }
 
-    // 3. Get Purchase By ID
     @GetMapping("/{id}")
     public Purchase getPurchaseById(
             @PathVariable Integer id) {
@@ -42,7 +39,6 @@ public class PurchaseController {
         return purchaseService.getPurchaseById(id);
     }
 
-    // 4. Update Purchase
     @PutMapping("/{id}")
     public Purchase updatePurchase(
             @PathVariable Integer id,
@@ -51,7 +47,6 @@ public class PurchaseController {
         return purchaseService.updatePurchase(id, purchase);
     }
 
-    // 5. Delete Purchase
     @DeleteMapping("/{id}")
     public String deletePurchase(
             @PathVariable Integer id) {

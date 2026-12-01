@@ -31,7 +31,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.jwtService = jwtService;
         this.adminUserService = adminUserService;
     }
-
+      @Override
+protected boolean shouldNotFilter(HttpServletRequest request) {
+    return request.getServletPath().startsWith("/api/auth/");
+}
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,

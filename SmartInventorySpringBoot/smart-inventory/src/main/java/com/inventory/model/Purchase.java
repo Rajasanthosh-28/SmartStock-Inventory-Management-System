@@ -43,7 +43,6 @@ public class Purchase {
     public Purchase() {
     }
 
-    // Getters and setters
 
     public Integer getPurchaseId() {
         return purchaseId;

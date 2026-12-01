@@ -37,7 +37,6 @@ public class AuthController {
         this.jwtService = jwtService;
     }
 
-    // ADMIN LOGIN
     @PostMapping("/admin/login")
     public ResponseEntity<?> adminLogin(
             @Valid @RequestBody AdminLoginRequest request) {

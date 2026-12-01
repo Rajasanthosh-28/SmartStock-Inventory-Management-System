@@ -89,5 +89,4 @@ public LocalDate getSaleDate() {
 public void setSaleDate(LocalDate saleDate) {
     this.saleDate = saleDate;
 }
-    // Generate getters and setters for all fields using VS Code.
 }
