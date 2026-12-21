@@ -20,7 +20,6 @@ public class PurchaseService {
         this.inventoryService = inventoryService;
     }
 
-    // 1. Record Purchase using JDBC Transaction
     public void recordPurchase(int productId, int quantityPurchased,
                                double purchasePrice) {
 
@@ -40,7 +39,6 @@ public class PurchaseService {
 
             try {
 
-                // Lock product row and get its details
                 Product product = null;
 
                 String selectSQL =
@@ -96,7 +94,6 @@ public class PurchaseService {
                 double totalAmount =
                         purchasePrice * quantityPurchased;
 
-                // Create purchase record
                 Purchase purchase = new Purchase(
                         0,
                         product.getProductId(),
@@ -106,12 +103,10 @@ public class PurchaseService {
                         LocalDate.now()
                 );
 
-                // Insert purchase using the same transaction
                 if (!purchaseDAO.addPurchase(con, purchase)) {
                     throw new SQLException("Purchase insertion failed!");
                 }
 
-                // Commit both operations
                 con.commit();
 
                 System.out.println("\n========== PURCHASE SUCCESSFUL ==========");
@@ -135,7 +130,6 @@ public class PurchaseService {
         }
     }
 
-    // 2. View Purchase History
     public void viewPurchases() {
 
         var purchases = purchaseDAO.getAllPurchases();
@@ -150,12 +144,10 @@ public class PurchaseService {
         }
     }
 
-    // 3. Monthly Purchase Total
     public double getMonthlyPurchaseTotal(int year, int month) {
         return purchaseDAO.getMonthlyPurchaseTotal(year, month);
     }
 
-    // 4. Monthly Purchase Count
     public int getMonthlyPurchaseCount(int year, int month) {
         return purchaseDAO.getMonthlyPurchaseCount(year, month);
     }
