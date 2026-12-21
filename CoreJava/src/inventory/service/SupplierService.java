@@ -9,7 +9,6 @@ public class SupplierService {
 
     private final SupplierDAO supplierDAO = new SupplierDAO();
 
-    // 1. Add Supplier
     public void addSupplier(Supplier supplier) {
 
         if (supplierDAO.getSupplierById(supplier.getSupplierId()) != null) {
@@ -24,7 +23,6 @@ public class SupplierService {
         }
     }
 
-    // 2. View All Suppliers
     public void viewSuppliers() {
 
         List<Supplier> suppliers = supplierDAO.getAllSuppliers();
@@ -41,7 +39,6 @@ public class SupplierService {
         }
     }
 
-    // 3. Search Supplier
     public void searchSupplier(int supplierId) {
 
         Supplier supplier = supplierDAO.getSupplierById(supplierId);
@@ -53,7 +50,6 @@ public class SupplierService {
         }
     }
 
-    // 4. Update Supplier
     public void updateSupplier(int supplierId, String name,
                                String phone, String email, String address) {
 
@@ -76,7 +72,6 @@ public class SupplierService {
         }
     }
 
-    // 5. Delete Supplier
     public void deleteSupplier(int supplierId) {
 
         if (supplierDAO.getSupplierById(supplierId) == null) {
@@ -91,7 +86,6 @@ public class SupplierService {
         }
     }
 
-    // 6. Find Supplier by ID
     public Supplier getSupplierById(int supplierId) {
 
         return supplierDAO.getSupplierById(supplierId);
