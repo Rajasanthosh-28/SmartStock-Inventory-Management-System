@@ -18,7 +18,6 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        // Create service objects
         InventoryService inventoryService = new InventoryService();
 
         SalesService salesService = new SalesService(inventoryService);
@@ -69,7 +68,6 @@ public class Main {
 
                 switch (choice) {
 
-                    // Add Product
                     case 1:
 
                         System.out.print("Enter Product ID: ");
@@ -107,14 +105,12 @@ public class Main {
 
                         break;
 
-                    // View Products
                     case 2:
 
                         inventoryService.viewProducts();
 
                         break;
 
-                    // Search Product
                     case 3:
 
                         System.out.print("Enter Product ID: ");
@@ -124,7 +120,6 @@ public class Main {
 
                         break;
 
-                    // Update Stock
                     case 4:
 
                         System.out.print("Enter Product ID: ");
@@ -137,7 +132,6 @@ public class Main {
 
                         break;
 
-                    // Delete Product
                     case 5:
 
                         System.out.print("Enter Product ID: ");
@@ -147,21 +141,18 @@ public class Main {
 
                         break;
 
-                    // Low Stock Alerts
                     case 6:
 
                         inventoryService.lowStockAlerts();
 
                         break;
 
-                    // Expiry Alerts
                     case 7:
 
                         inventoryService.expiryAlerts();
 
                         break;
 
-                    // Sell Product
                     case 8:
 
                         System.out.print("Enter Product ID to sell: ");
@@ -177,7 +168,6 @@ public class Main {
 
                         break;
 
-                    // Sales History
                     case 9:
 
                         salesService.viewSales();
