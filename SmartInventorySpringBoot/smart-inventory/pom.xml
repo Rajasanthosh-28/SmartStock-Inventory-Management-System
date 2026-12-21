@@ -6,7 +6,7 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.1.2</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/> 
 	</parent>
 	<groupId>com.inventory</groupId>
 	<artifactId>smart-inventory</artifactId>
@@ -30,20 +30,17 @@
 		<java.version>25</java.version>
 	</properties>
 	<dependencies>
-	    <!-- Spring Security -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-security</artifactId>
 </dependency>
 
-<!-- JWT API -->
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-api</artifactId>
     <version>0.13.0</version>
 </dependency>
 
-<!-- JWT Implementation -->
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-impl</artifactId>
@@ -51,7 +48,6 @@
     <scope>runtime</scope>
 </dependency>
 
-<!-- JWT Jackson Integration -->
 <dependency>
     <groupId>io.jsonwebtoken</groupId>
     <artifactId>jjwt-jackson</artifactId>
@@ -59,7 +55,6 @@
     <scope>runtime</scope>
 </dependency>
 
-<!-- Spring Security Testing -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-security-test</artifactId>
@@ -77,7 +72,6 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
-		<!-- WebSocket Support for Real-Time Notifications -->
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-websocket</artifactId>
