@@ -20,7 +20,6 @@ public class SalesService {
         this.inventoryService = inventoryService;
     }
 
-    // 1. Sell Product using JDBC Transaction
     public void sellProduct(int productId, int quantitySold) {
 
         if (quantitySold <= 0) {
@@ -39,7 +38,6 @@ public class SalesService {
 
             try {
 
-                // Get product details and lock its stock row
                 Product product = null;
 
                 String selectSQL =
@@ -90,7 +88,6 @@ public class SalesService {
                 double totalAmount =
                         product.getPrice() * quantitySold;
 
-                // Update stock using the same connection
                 String updateSQL =
                         "UPDATE products SET quantity = ? WHERE product_id = ?";
 
@@ -104,7 +101,6 @@ public class SalesService {
                     }
                 }
 
-                // Create sale record
                 Sale sale = new Sale(
                         0,
                         product.getProductId(),
@@ -114,12 +110,10 @@ public class SalesService {
                         LocalDate.now()
                 );
 
-                // Insert sale using the same transaction
                 if (!salesDAO.addSale(con, sale)) {
                     throw new SQLException("Sale insertion failed!");
                 }
 
-                // Save both operations permanently
                 con.commit();
 
                 System.out.println("\n========== SALE SUCCESSFUL ==========");
@@ -142,7 +136,6 @@ public class SalesService {
         }
     }
 
-    // 2. View Sales History
     public void viewSales() {
 
         var sales = salesDAO.getAllSales();
@@ -157,17 +150,14 @@ public class SalesService {
         }
     }
 
-    // 3. Monthly Sales Total
     public double getMonthlySalesTotal(int year, int month) {
         return salesDAO.getMonthlySalesTotal(year, month);
     }
 
-    // 4. Monthly Sales Count
     public int getMonthlySalesCount(int year, int month) {
         return salesDAO.getMonthlySalesCount(year, month);
     }
 
-    // 5. Last 30 Days Sales
     public int getLast30DaysSales(int productId) {
         return salesDAO.getLast30DaysSales(productId);
     }
