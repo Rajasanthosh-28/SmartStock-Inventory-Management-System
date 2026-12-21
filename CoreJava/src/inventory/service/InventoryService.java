@@ -10,7 +10,6 @@ public class InventoryService {
 
     private final ProductDAO productDAO = new ProductDAO();
 
-    // 1. Add Product
     public void addProduct(Product product) {
 
         if (productDAO.getProductById(product.getProductId()) != null) {
@@ -25,7 +24,6 @@ public class InventoryService {
         }
     }
 
-    // 2. View All Products
     public void viewProducts() {
 
         List<Product> products = productDAO.getAllProducts();
@@ -42,7 +40,6 @@ public class InventoryService {
         }
     }
 
-    // 3. Search Product
     public void searchProduct(int productId) {
 
         Product product = getProductById(productId);
@@ -54,7 +51,6 @@ public class InventoryService {
         }
     }
 
-    // 4. Update Stock
     public void updateStock(int productId, int newQuantity) {
 
         if (newQuantity < 0) {
@@ -74,7 +70,6 @@ public class InventoryService {
         }
     }
 
-    // 5. Delete Product
     public void deleteProduct(int productId) {
 
         if (getProductById(productId) == null) {
@@ -89,7 +84,6 @@ public class InventoryService {
         }
     }
 
-    // 6. Low Stock Alerts
     public void lowStockAlerts() {
 
         boolean found = false;
@@ -115,7 +109,6 @@ public class InventoryService {
         }
     }
 
-    // 7. Expiry Alerts
     public void expiryAlerts() {
 
         LocalDate today = LocalDate.now();
